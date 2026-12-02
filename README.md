@@ -2,7 +2,7 @@
 
 Project 040 of Project 100, Level 4 — Full-Stack Engineering. An educational React/TypeScript and FastAPI project/task workspace with Argon2id authentication, opaque sessions, owner/member permissions and server-enforced tenant boundaries.
 
-Local implementation, independent isolation review and verification **PASS**: 125 backend tests, 48 frontend tests, ten actual browser cases and 93 independent authorization assertions. Source publication and matching CI are pending. Personal documentation review, walkthrough and independent practice remain pending.
+**Implemented — local verification, independent isolation review and source release PASS:** 125 backend tests, 48 frontend tests, ten actual browser cases and 93 independent authorization assertions. The [`6af6eeb6b8de56d9cba04cc659a3c8eef103d312`](https://github.com/davidkairu1999/040-multi-tenant-saas-platform/commit/6af6eeb6b8de56d9cba04cc659a3c8eef103d312) application revision passed [Full-stack verification — run 46988490733](https://github.com/davidkairu1999/040-multi-tenant-saas-platform/actions/runs/46988490733). See [release checkpoint](docs/release.md). Personal documentation review, walkthrough and independent practice remain pending.
 
 ## Install and run
 

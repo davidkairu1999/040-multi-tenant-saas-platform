@@ -14,7 +14,7 @@ Follow [installation and startup](../README.md#install-and-run). Provisioning wr
 6. Make an edit stale, preserve its draft on conflict and explicitly review/reload. Exercise an interrupted request and retry without assuming the server rolled back.
 7. Sign out and verify the workspace clears. If revocation could not be confirmed, use Retry sign out; do not describe the session as revoked until the server confirms.
 
-Local verification passed 125 backend tests, 48 frontend tests, ten actual browser cases (11.7 seconds) and 93 independent authorization assertions. See [verification](verification.md) for scope and limitations. Source publication and matching CI remain pending.
+Local verification passed 125 backend tests, 48 frontend tests, ten actual browser cases (11.7 seconds) and 93 independent authorization assertions. See [verification](verification.md) for scope and limitations. **Implemented — source release PASS.** The [`6af6eeb6b8de56d9cba04cc659a3c8eef103d312`](https://github.com/davidkairu1999/040-multi-tenant-saas-platform/commit/6af6eeb6b8de56d9cba04cc659a3c8eef103d312) application revision passed [Full-stack verification — run 46988490733](https://github.com/davidkairu1999/040-multi-tenant-saas-platform/actions/runs/46988490733); all 125 backend, 48 frontend and ten browser cases repeated successfully in CI. See [release checkpoint](release.md). Shared integration was pending at this checkpoint and is tracked separately in the consolidated batch report.
 
 ## Screenshots
 

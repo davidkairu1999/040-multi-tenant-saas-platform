@@ -1,6 +1,6 @@
 # Verification record
 
-Date: **2026-12-02**. Local implementation, independent tenant-isolation review and verification **PASS**. Source publication and matching CI are pending. All users, tenants and records are synthetic.
+Date: **2026-12-02**. **Implemented — local verification, independent tenant-isolation review and source release PASS.** The published application commit has matching successful CI. All users, tenants and records are synthetic.
 
 | Check | Actual result |
 | --- | --- |
@@ -14,7 +14,7 @@ Date: **2026-12-02**. Local implementation, independent tenant-isolation review 
 | Independent tenant-isolation implementation review | PASS — actual source review and 93 independent real authenticated-client assertions; not a security certification |
 | Secret-safe output and artifact inspection | PASS — local generated-value scans found no password/session value in inspected browser diagnostics/artifacts; package inventory excludes databases/credentials/.qa; owned credential file and browser DB directories removed |
 
-Commands are in the [README](../README.md#verify). Unit coverage, independent source review, actual browser execution and installed-package verification will be reported separately. Successful tests do not establish independent security certification or learner mastery.
+Commands are in the [README](../README.md#verify). Unit coverage, independent source review, actual browser execution and installed-package verification are reported separately. Successful tests do not establish independent security certification or learner mastery.
 
 ## Independent implementation review
 
@@ -43,14 +43,26 @@ Every successful workflow uses actual HTTP/SQLite. Only failure/delay cases inte
 
 The 48 Vitest cases comprise 18 API, nine session, ten form and 11 workspace cases. They cover scope validators, session failure/races, mounted-state and authorization handling, draft/conflict flows and automatic project-fallback cache clearing. Unit duration was 5.92 seconds; V8 coverage is distinct from real browser execution.
 
-Playwright uses a list-only reporter. Trace, HAR, video, storage-state export and automatic screenshots are disabled. Generated credentials are consumed privately, authentication errors are sanitized, and explicit screenshots occur only after login with no password input. The browser test scans generated evidence and its private run log for actual generated password/session values and reports only fixed failures. The final run passed this scan. Backend checks separately scanned nine generated values across 28 owned source/log files with no matches. CI excludes broad browser reports and private credentials/databases from uploaded artifacts; publication log inspection remains part of the source-release checkpoint. Coverage is not a completeness or security guarantee.
+Playwright uses a list-only reporter. Trace, HAR, video, storage-state export and automatic screenshots are disabled. Generated credentials are consumed privately, authentication errors are sanitized, and explicit screenshots occur only after login with no password input. The browser test scans generated evidence and its private run log for actual generated password/session values and reports only fixed failures. The final run passed this scan. Backend checks separately scanned nine generated values across 28 owned source/log files with no matches. CI excludes broad browser reports and private credentials/databases from uploaded artifacts; actual publication logs and artifact inventory were also inspected at the source-release checkpoint. Coverage is not a completeness or security guarantee.
 
 ## Release and learning boundaries
 
 | Evidence | State |
 | --- | --- |
-| Public source repository and matching CI | Pending |
-| Portfolio/index integration | Pending; tracked separately in the consolidated batch report |
+| Public repository | [davidkairu1999/040-multi-tenant-saas-platform](https://github.com/davidkairu1999/040-multi-tenant-saas-platform); authorized public owner and `main` |
+| Verified application commit | [`6af6eeb6b8de56d9cba04cc659a3c8eef103d312`](https://github.com/davidkairu1999/040-multi-tenant-saas-platform/commit/6af6eeb6b8de56d9cba04cc659a3c8eef103d312); published full tree verified with 62 file blobs, clean synchronized main |
+| Matching successful CI | [Full-stack verification — run 46988490733](https://github.com/davidkairu1999/040-multi-tenant-saas-platform/actions/runs/46988490733) |
+| Portfolio/index integration | At this application-release checkpoint: pending; tracked separately in the consolidated batch report |
 | Personal documentation review / walkthrough / independent change | Pending |
+
+## Published source, logs and artifact inspection
+
+Completed run `46988490733` and job `143848670011` were checked independently. Actual decoded logs show checkout of the application SHA, 125 pytest tests in 21.01 seconds, 48 Vitest tests in 3.53 seconds and ten Playwright cases in 14.1 seconds. Both clean dependency audits, no-isolation package builds, isolated installed import, real installed-wheel HTTP authorization/CRUD, session/resource restart and logout passed. Local backend/frontend/browser timings were 19.69/5.92/11.7 seconds respectively.
+
+Artifact `15661858217` was downloaded and its SHA-256 matched the GitHub artifact metadata. Its 28 archive entries and 41 nested package entries were inspected: no credential files, databases, `.qa` contents, traces, HAR, video or storage-state exports were included. The raw backend/frontend coverage counts exactly match the local tables; all 56 Python dependencies have zero known vulnerabilities. The three uploaded screenshots are explicit authenticated workspace captures.
+
+Actual job logs had no submitted password JSON or session-cookie-value pattern matches. Artifact source scanning identified two static invalid-Unicode/NUL inputs in packaged negative authentication tests; AST inspection confirmed rejected test inputs, not operational credentials. No unclassified sensitive patterns remained. This bounded inspection complements generated-value local scans; it is not proof that every possible secret representation was exhaustively excluded. Local inspection metadata is `.qa/source-ci-artifact-review.json`.
+
+CI used Python 3.12.16 versus local 3.12.14, and both used Node 24.22.3. CI lint/format checked 20 Python files. The requested pinned HTTPX TestClient stack emitted a passing Starlette deprecation warning recommending httpx2; migration remains a maintenance limitation. See [release checkpoint](release.md) for the application revision and later documentation revision distinction.
 
 The invitation-acceptance challenge remains unimplemented. This local HTTP application has no actual organizations, public backend, remote email invitations or production security claim.
