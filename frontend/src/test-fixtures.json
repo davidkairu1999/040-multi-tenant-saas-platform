@@ -1,0 +1,304 @@
+{
+  "ownerProfile": {
+    "user": {
+      "id": "u1",
+      "username": "SYN-ATLAS-OWNER",
+      "display_name": "Demo Atlas owner"
+    },
+    "memberships": [
+      {
+        "tenant_id": "t1",
+        "tenant_name": "Atlas demo",
+        "role": "owner"
+      }
+    ],
+    "expires_at": "2026-12-02T23:30:10Z"
+  },
+  "ownerTenants": [
+    {
+      "id": "t1",
+      "name": "Atlas demo",
+      "role": "owner"
+    }
+  ],
+  "ownerMembers": [
+    {
+      "user_id": "u1",
+      "display_name": "Demo Atlas owner",
+      "role": "owner"
+    },
+    {
+      "user_id": "u3",
+      "display_name": "Demo shared member",
+      "role": "member"
+    }
+  ],
+  "ownerProjects": [
+    {
+      "name": "Atlas launch",
+      "description": "Fictional workspace project",
+      "id": "p1",
+      "tenant_id": "t1",
+      "revision": 1,
+      "task_count": 3,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "name": "Atlas sandbox",
+      "description": "Fictional workspace project",
+      "id": "p2",
+      "tenant_id": "t1",
+      "revision": 1,
+      "task_count": 0,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ],
+  "ownerTasks": [
+    {
+      "title": "Draft launch brief",
+      "description": "Synthetic task for local practice",
+      "status": "todo",
+      "assigned_user_id": "u1",
+      "id": "k1",
+      "tenant_id": "t1",
+      "project_id": "p1",
+      "assigned_user_name": "Demo Atlas owner",
+      "revision": 1,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "title": "Review accessible navigation",
+      "description": "Synthetic task for local practice",
+      "status": "in_progress",
+      "assigned_user_id": "u3",
+      "id": "k2",
+      "tenant_id": "t1",
+      "project_id": "p1",
+      "assigned_user_name": "Demo shared member",
+      "revision": 1,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "title": "Prepare synthetic fixtures",
+      "description": "Synthetic task for local practice",
+      "status": "done",
+      "assigned_user_id": null,
+      "id": "k3",
+      "tenant_id": "t1",
+      "project_id": "p1",
+      "assigned_user_name": null,
+      "revision": 1,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ],
+  "otherProfile": {
+    "user": {
+      "id": "u2",
+      "username": "SYN-CEDAR-OWNER",
+      "display_name": "Demo Cedar owner"
+    },
+    "memberships": [
+      {
+        "tenant_id": "t2",
+        "tenant_name": "Cedar demo",
+        "role": "owner"
+      }
+    ],
+    "expires_at": "2026-12-02T23:30:10Z"
+  },
+  "otherTenants": [
+    {
+      "id": "t2",
+      "name": "Cedar demo",
+      "role": "owner"
+    }
+  ],
+  "otherMembers": [
+    {
+      "user_id": "u2",
+      "display_name": "Demo Cedar owner",
+      "role": "owner"
+    },
+    {
+      "user_id": "u3",
+      "display_name": "Demo shared member",
+      "role": "member"
+    }
+  ],
+  "otherProjects": [
+    {
+      "name": "Cedar release",
+      "description": "Fictional workspace project",
+      "id": "p3",
+      "tenant_id": "t2",
+      "revision": 1,
+      "task_count": 2,
+      "created_by": "u2",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "name": "Cedar sandbox",
+      "description": "Fictional workspace project",
+      "id": "p4",
+      "tenant_id": "t2",
+      "revision": 1,
+      "task_count": 0,
+      "created_by": "u2",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ],
+  "otherTasks": [
+    {
+      "title": "Write release checklist",
+      "description": "Synthetic task for local practice",
+      "status": "todo",
+      "assigned_user_id": "u3",
+      "id": "k4",
+      "tenant_id": "t2",
+      "project_id": "p3",
+      "assigned_user_name": "Demo shared member",
+      "revision": 1,
+      "created_by": "u2",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "title": "Review empty states",
+      "description": "Synthetic task for local practice",
+      "status": "in_progress",
+      "assigned_user_id": null,
+      "id": "k5",
+      "tenant_id": "t2",
+      "project_id": "p3",
+      "assigned_user_name": null,
+      "revision": 1,
+      "created_by": "u2",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ],
+  "sharedProfile": {
+    "user": {
+      "id": "u3",
+      "username": "SYN-SHARED-MEMBER",
+      "display_name": "Demo shared member"
+    },
+    "memberships": [
+      {
+        "tenant_id": "t1",
+        "tenant_name": "Atlas demo",
+        "role": "member"
+      },
+      {
+        "tenant_id": "t2",
+        "tenant_name": "Cedar demo",
+        "role": "member"
+      }
+    ],
+    "expires_at": "2026-12-02T23:30:10Z"
+  },
+  "sharedTenants": [
+    {
+      "id": "t1",
+      "name": "Atlas demo",
+      "role": "member"
+    },
+    {
+      "id": "t2",
+      "name": "Cedar demo",
+      "role": "member"
+    }
+  ],
+  "sharedMembers": [
+    {
+      "user_id": "u1",
+      "display_name": "Demo Atlas owner",
+      "role": "owner"
+    },
+    {
+      "user_id": "u3",
+      "display_name": "Demo shared member",
+      "role": "member"
+    }
+  ],
+  "sharedProjects": [
+    {
+      "name": "Atlas launch",
+      "description": "Fictional workspace project",
+      "id": "p1",
+      "tenant_id": "t1",
+      "revision": 1,
+      "task_count": 3,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "name": "Atlas sandbox",
+      "description": "Fictional workspace project",
+      "id": "p2",
+      "tenant_id": "t1",
+      "revision": 1,
+      "task_count": 0,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ],
+  "sharedTasks": [
+    {
+      "title": "Draft launch brief",
+      "description": "Synthetic task for local practice",
+      "status": "todo",
+      "assigned_user_id": "u1",
+      "id": "k1",
+      "tenant_id": "t1",
+      "project_id": "p1",
+      "assigned_user_name": "Demo Atlas owner",
+      "revision": 1,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "title": "Review accessible navigation",
+      "description": "Synthetic task for local practice",
+      "status": "in_progress",
+      "assigned_user_id": "u3",
+      "id": "k2",
+      "tenant_id": "t1",
+      "project_id": "p1",
+      "assigned_user_name": "Demo shared member",
+      "revision": 1,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    },
+    {
+      "title": "Prepare synthetic fixtures",
+      "description": "Synthetic task for local practice",
+      "status": "done",
+      "assigned_user_id": null,
+      "id": "k3",
+      "tenant_id": "t1",
+      "project_id": "p1",
+      "assigned_user_name": null,
+      "revision": 1,
+      "created_by": "u1",
+      "created_at": "2026-12-01T09:00:00Z",
+      "updated_at": "2026-12-01T09:00:00Z"
+    }
+  ]
+}

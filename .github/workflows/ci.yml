@@ -1,0 +1,74 @@
+name: Full-stack verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install pinned backend in project environment
+        run: |
+          python -m venv backend/.venv
+          backend/.venv/bin/python -m pip install -r backend/requirements-dev.txt
+          backend/.venv/bin/python -m pip install --no-build-isolation -e backend
+      - name: Backend lint, formatting and tests
+        working-directory: backend
+        run: |
+          .venv/bin/ruff check --config pyproject.toml . ../scripts
+          .venv/bin/ruff format --config pyproject.toml --check . ../scripts
+          .venv/bin/pytest --cov=saas --cov-branch --cov-report=term-missing --cov-report=json --cov-report=xml
+      - name: Dependency consistency and audit
+        working-directory: backend
+        run: |
+          .venv/bin/python -m pip check
+          .venv/bin/pip-audit --disable-pip --no-deps -r requirements-dev.txt --format json --output audit.json
+      - name: Build packages and verify clean installed wheel
+        run: |
+          cd backend
+          .venv/bin/python -m build --no-isolation
+          cd ..
+          backend/.venv/bin/python scripts/verify_wheel.py
+      - name: Frontend checks and production build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npm audit
+      - name: Real full-stack browser workflows
+        working-directory: frontend
+        run: |
+          PLAYWRIGHT_BROWSERS_PATH=../.qa/browsers npx playwright install --with-deps chromium
+          npm run test:e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            backend/coverage.json
+            backend/coverage.xml
+            backend/audit.json
+            backend/dist/*
+            frontend/coverage/
+            docs/screenshots/
